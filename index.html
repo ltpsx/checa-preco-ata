@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checar Preço MAC</title>
+
+<style>
+  :root {
+    --bg: #050505;
+    --card-bg: #1c1c1c;
+    --accent: #ff7b00;
+    --accent2: #ff9c33;
+    --text: #ffffff;
+    --muted: #bbbbbb;
+    --success: #00ff7f;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    height: 100%;
+  }
+
+  /* CONTAINER CENTRALIZADOR REAL */
+  .wrapper {
+    max-width: 420px;
+    margin: 0 auto; /* CENTRALIZA EM QUALQUER CELULAR */
+    padding: 20px 16px 40px;
+  }
+
+  .titulo {
+    text-align: center;
+    font-size: 26px;
+    padding: 14px 10px;
+    margin-bottom: 20px;
+    background: #111;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+  }
+
+  input {
+    width: 100%;
+    padding: 18px 12px;
+    font-size: 24px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    background: #101010;
+    text-align: center;
+    outline: none;
+    color: var(--text);
+  }
+
+  button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+  }
+
+  #resultado {
+    background: var(--card-bg);
+    padding: 22px 18px;
+    margin-top: 20px;
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.7);
+    display: none;
+    animation: fadein .2s ease-in-out;
+    text-align: center;
+  }
+
+  .preco-bf {
+    color: var(--success);
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+
+  @keyframes fadein {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0px); }
+  }
+
+</style>
+
+</head>
+<body>
+
+<div class="wrapper">
+
+  <div class="titulo">
+    🔥 BLACK FRIDAY – MAC ATACADO ATA 🔥
+  </div>
+
+  <input type="tel"
+         id="codigo"
+         inputmode="numeric"
+         pattern="[0-9]*"
+         placeholder="Digite o código">
+
+  <button onclick="limpar()">Novo Código</button>
+
+  <div id="resultado"></div>
+
+</div>
+
+<script>
+const DADOS = [{"codigo": "", "nome": "", "preco": "", "precoBF": ""}, {"codigo": "CÓDIGO PRODUTO", "nome": "COMPLEMENTO", "preco": "PREÇO DE VENDA", "precoBF": "Preço Oulet (calculado)"}, {"codigo": "31918", "nome": "LUVA PRG FEMININA P", "preco": "48,05", "precoBF": "24,03"}, {"codigo": "22375", "nome": "LUVA TEXX SPARTA MEIO DEDO", "preco": "85,40", "precoBF": "47,40"}, {"codigo": "33809", "nome": "LUVA GUIDAO PRG", "preco": "36,03", "precoBF": "21,24"}, {"codigo": "31939", "nome": "LUVA TEXX OFF ROAD CROWN PRETO M", "preco": "84,66", "precoBF": "45,02"}, {"codigo": "31883", "nome": "LUVA MOTOSKY POWER 5G", "preco": "118,90", "precoBF": "59,45"}, {"codigo": "31880", "nome": "LUVA MOTOSKY POWER GG", "preco": "118,90", "precoBF": "59,45"}, {"codigo": "31878", "nome": "LUVA MOTOSKY POWER M", "preco": "118,90", "precoBF": "59,45"}, {"codigo": "31877", "nome": "LUVA MOTOSKY POWER P", "preco": "118,90", "precoBF": "59,45"}, {"codigo": "18864", "nome": "CAPA TANQUE BROS PRETO RAFANY/PRG", "preco": "33,12", "precoBF": "18,88"}, {"codigo": "33798", "nome": "LUVA PRG CANO LONGO FEMININO", "preco": "48,05", "precoBF": "24,03"}, {"codigo": "31912", "nome": "LUVA RACE TECH SELECT PRETO/PRETO S", "preco": "216,20", "precoBF": "119,63"}, {"codigo": "31911", "nome": "LUVA RACE TECH SELECT PRETO/PRETO XS", "preco": "216,20", "precoBF": "119,63"}, {"codigo": "31923", "nome": "LUVA TEXX ATTACK CINZA 4XL", "preco": "60,05", "precoBF": "30,03"}, {"codigo": "31938", "nome": "LUVA TEXX OFF ROAD CROWN AZUL 4XL", "preco": "84,66", "precoBF": "45,02"}, {"codigo": "31934", "nome": "LUVA TEXX OFF ROAD CROWN AZUL M", "preco": "84,66", "precoBF": "45,02"}, {"codigo": "31941", "nome": "LUVA TEXX OFF ROAD CROWN PRETO 2XL", "preco": "84,66", "precoBF": "45,02"}, {"codigo": "31942", "nome": "LUVA TEXX OFF ROAD CROWN PRETO 3XL", "preco": "84,66", "precoBF": "45,02"}, {"codigo": "31943", "nome": "LUVA TEXX OFF ROAD CROWN PRETO 4XL", "preco": "84,66", "precoBF": "45,02"}, {"codigo": "31940", "nome": "LUVA TEXX OFF ROAD CROWN PRETO XL", "preco": "84,66", "precoBF": "45,02"}, {"codigo": "13972", "nome": "LUVA TEXX STREET", "preco": "48,52", "precoBF": "24,26"}, {"codigo": "31352", "nome": "CALCA X11 TROY FEMININA PRETO M", "preco": "329,25", "precoBF": "189,23"}, {"codigo": "51200", "nome": "JAQUETA X11 SUMMER PRO VENTILADA CINZA/PRETO G", "preco": "890,04", "precoBF": "511,52"}, {"codigo": "31881", "nome": "LUVA MOTOSKY POWER 3G", "preco": "118,90", "precoBF": "59,45"}, {"codigo": "31882", "nome": "LUVA MOTOSKY POWER 4G", "preco": "118,90", "precoBF": "59,45"}, {"codigo": "18867", "nome": "CAPA TANQUE FAZER 250 2014 PRETO RAFANY/PRG", "preco": "24,63", "precoBF": "12,32"}, {"codigo": "31789", "nome": "CALCA RACE TECH RACER LADY PRETO XS", "preco": "551,30", "precoBF": "306,37"}, {"codigo": "31916", "nome": "LUVA RACE TECH URSUS WP PRETO/PRETO M", "preco": "168,15", "precoBF": "93,03"}, {"codigo": "35496", "nome": "JAQUETA TEXX NEW STRIKE MASCULINA PRETO M", "preco": "560,02", "precoBF": "286,95"}, {"codigo": "35497", "nome": "JAQUETA TEXX NEW STRIKE MASCULINA PRETO S", "preco": "560,02", "precoBF": "286,95"}, {"codigo": "32063", "nome": "JAQUETA TEXX STRIKE FEMININA PRETO 3XL", "preco": "420,37", "precoBF": "210,19"}, {"codigo": "31857", "nome": "JAQUETA TEXX STRIKE FEMININA PRETO XL", "preco": "420,37", "precoBF": "210,19"}, {"codigo": "31922", "nome": "LUVA TEXX ATTACK CINZA S", "preco": "60,05", "precoBF": "30,03"}, {"codigo": "31925", "nome": "LUVA TEXX FEMININA RAVEN VERMELHO 2XL", "preco": "84,66", "precoBF": "44,38"}, {"codigo": "31924", "nome": "LUVA TEXX FEMININA RAVEN VERMELHO XL", "preco": "84,66", "precoBF": "44,38"}, {"codigo": "31933", "nome": "LUVA TEXX HD PRETO M", "preco": "359,12", "precoBF": "187,15"}, {"codigo": "31932", "nome": "LUVA TEXX HD PRETO S", "preco": "359,12", "precoBF": "187,15"}, {"codigo": "31936", "nome": "LUVA TEXX OFF ROAD CROWN AZUL 2XL", "preco": "84,66", "precoBF": "45,02"}, {"codigo": "31937", "nome": "LUVA TEXX OFF ROAD CROWN AZUL 3XL", "preco": "84,66", "precoBF": "45,02"}, {"codigo": "31935", "nome": "LUVA TEXX OFF ROAD CROWN AZUL XL", "preco": "84,66", "precoBF": "45,02"}, {"codigo": "31947", "nome": "LUVA TEXX OFF ROAD CROWN VERMELHO 3XL", "preco": "84,66", "precoBF": "45,02"}, {"codigo": "31944", "nome": "LUVA TEXX OFF ROAD CROWN VERMELHO M", "preco": "84,66", "precoBF": "45,02"}, {"codigo": "31945", "nome": "LUVA TEXX OFF ROAD CROWN VERMELHO XL", "preco": "84,66", "precoBF": "45,02"}, {"codigo": "31860", "nome": "JAQUETA TUTTO BELLA PRETO S", "preco": "717,04", "precoBF": "370,80"}, {"codigo": "31862", "nome": "JAQUETA TUTTO BELLA PRETO XL", "preco": "717,04", "precoBF": "370,80"}, {"codigo": "31868", "nome": "JAQUETA TUTTO NEW SECCA PRETO S", "preco": "839,55", "precoBF": "467,29"}, {"codigo": "31990", "nome": "LUVA TUTTO DRY PRETO 3XL", "preco": "204,18", "precoBF": "127,19"}, {"codigo": "31991", "nome": "LUVA TUTTO LORENZO RX PRETO M", "preco": "246,22", "precoBF": "126,54"}, {"codigo": "31992", "nome": "LUVA TUTTO MASTER PRETO M", "preco": "516,46", "precoBF": "286,15"}, {"codigo": "31994", "nome": "LUVA TUTTO TOUR 2XL", "preco": "162,14", "precoBF": "87,68"}, {"codigo": "18164", "nome": "LUVA TUTTO TYRE", "preco": "162,14", "precoBF": "90,15"}, {"codigo": "31350", "nome": "CALCA X11 EXTREME PRETO 3G", "preco": "845,66", "precoBF": "422,83"}, {"codigo": "51201", "nome": "JAQUETA X11 NEOCITY FEMININA NEOPRENE PRETO M", "preco": "406,00", "precoBF": "225,97"}, {"codigo": "31427", "nome": "JAQUETA X11 NEXT PRETO GG", "preco": "956,05", "precoBF": "530,44"}, {"codigo": "31424", "nome": "JAQUETA X11 NEXT PRETO P", "preco": "956,05", "precoBF": "530,44"}, {"codigo": "51177", "nome": "JAQUETA X11 SUMMER PRO VENTILADA CINZA/PRETO 3G", "preco": "890,04", "precoBF": "511,52"}, {"codigo": "11133", "nome": "CALCA X11 TROY PRETA GG", "preco": "330,26", "precoBF": "189,81"}, {"codigo": "51203", "nome": "CALCA X11 TROY 2 FEMININA PRETA P", "preco": "330,26", "precoBF": "189,23"}, {"codigo": "47424", "nome": "CAPACETE KYT NF-J JAUME MASIA REPLICA 19 56", "preco": "899,00", "precoBF": "546,00"}, {"codigo": "31403", "nome": "CAPACETE LS2 FF323 ARROW R EVO COMPETE AZUL FOSCO/AMARELO/PRETO 63/64", "preco": "2.244,10", "precoBF": "1.122,05"}, {"codigo": "31409", "nome": "CAPACETE LS2 FF323 ARROW R EVO COMPETE BRANCO/PRETO/VERMELHO 63/64", "preco": "2.244,10", "precoBF": "1.122,05"}, {"codigo": "31421", "nome": "CAPACETE LS2 FF323 ARROW R ION PRETO/VERMELHO 60", "preco": "2.244,10", "precoBF": "1.122,05"}, {"codigo": "31510", "nome": "CAPACETE LS2 FF323 ARROW R NEON PRETO FOSCO/BRANCO 61/62", "preco": "2.244,10", "precoBF": "1.122,05"}, {"codigo": "31573", "nome": "CAPACETE LS2 FF390 BREAKER MONO PRETO FOSCO 61/62", "preco": "893,17", "precoBF": "512,86"}, {"codigo": "31577", "nome": "CAPACETE LS2 FF390 BREAKER PHYSICS PRETO FOSCO/TITANIUM 56", "preco": "855,88", "precoBF": "491,45"}, {"codigo": "31588", "nome": "CAPACETE LS2 FF397 VECTOR EVO SIGN PRETO FOSCO/AMARELO 63/64", "preco": "1.530,03", "precoBF": "765,02"}, {"codigo": "36374", "nome": "CAPACETE NORISK FF391 PIXEL ROSA/ROXO/AZUL 60", "preco": "509,95", "precoBF": "296,03"}, {"codigo": "31377", "nome": "CAPACETE X11 VOLT BRANCO 61/62", "preco": "305,00", "precoBF": "186,40"}, {"codigo": "35482", "nome": "JAQUETA TEXX DEFENDER CINZA L", "preco": "672,24", "precoBF": "403,34"}, {"codigo": "38861", "nome": "JAQUETA TEXX FALCON V2 MASCULINA PRETO/VERMELHO M", "preco": "1.007,58", "precoBF": "604,55"}, {"codigo": "35564", "nome": "LUVA TEXX NEW STRIKE PRETO S", "preco": "100,98", "precoBF": "61,28"}, {"codigo": "35543", "nome": "LUVA TEXX OLD SHOOT PRETO M", "preco": "222,09", "precoBF": "133,25"}, {"codigo": "36706", "nome": "JAQUETA X11 IRON 2 FEMININA PRETO M", "preco": "713,05", "precoBF": "427,83"}, {"codigo": "31790", "nome": "CALCA RACE TECH RACER LADY PRETO S", "preco": "551,30", "precoBF": "330,78"}, {"codigo": "35488", "nome": "JAQUETA TEXX DEFENDER CINZA 5XL", "preco": "672,24", "precoBF": "403,34"}, {"codigo": "35508", "nome": "JAQUETA TEXX NEW STRIKE V2 FEMININA PRETO/VERMELHO S", "preco": "560,02", "precoBF": "341,45"}, {"codigo": "35516", "nome": "JAQUETA TEXX SAGA FOUR SEASON V2 PRETO/CINZA L", "preco": "719,30", "precoBF": "431,58"}, {"codigo": "35536", "nome": "LUVA TEXX BIOWATER STOPWATER V2 PRETO S", "preco": "294,80", "precoBF": "176,88"}, {"codigo": "32046", "nome": "CALCA X11 EXTREME AIR FEMININA PRETA/ROSA M", "preco": "845,66", "precoBF": "507,40"}, {"codigo": "33895", "nome": "CALCA X11 EXTREME AIR FEMININA PRETO/ROSA 4G", "preco": "845,66", "precoBF": "507,40"}, {"codigo": "32045", "nome": "CALCA X11 EXTREME AIR PRETO 3G", "preco": "845,66", "precoBF": "507,40"}, {"codigo": "31410", "nome": "JAQUETA X11 IRON 2 PRETO P", "preco": "713,05", "precoBF": "427,83"}, {"codigo": "33872", "nome": "JAQUETA X11 NEXT GEN PRETO P", "preco": "1.109,98", "precoBF": "665,99"}, {"codigo": "37350", "nome": "JAQUETA X11 TRAVEL 2 LONGA PRETO P", "preco": "1.210,99", "precoBF": "726,59"}, {"codigo": "33803", "nome": "LUVA PRG CANO LONGO FEMININO P", "preco": "48,05", "precoBF": "33,64"}, {"codigo": "43146", "nome": "JAQUETA NORISK NR-01 PRETO/BRANCO M", "preco": "504,89", "precoBF": "353,42"}, {"codigo": "31854", "nome": "JAQUETA TEXX RONIN PRETO M", "preco": "451,07", "precoBF": "315,75"}, {"codigo": "43290", "nome": "JAQUETA GP TECH ESSENCE FEMININA PRETO/CINZA P", "preco": "434,30", "precoBF": "304,01"}, {"codigo": "43294", "nome": "JAQUETA GP TECH ESSENCE FEMININA PRETO/CINZA G", "preco": "434,30", "precoBF": "304,01"}, {"codigo": "31879", "nome": "LUVA MOTOSKY POWER G", "preco": "118,90", "precoBF": "83,23"}, {"codigo": "43164", "nome": "JAQUETA NORISK NR-01 LADY PRETO/BRANCO L", "preco": "504,89", "precoBF": "353,42"}, {"codigo": "43163", "nome": "JAQUETA NORISK NR-01 LADY PRETO/BRANCO M", "preco": "504,89", "precoBF": "353,42"}, {"codigo": "35485", "nome": "JAQUETA TEXX DEFENDER CINZA 2XL", "preco": "609,21", "precoBF": "426,45"}, {"codigo": "35503", "nome": "JAQUETA TEXX NEW STRIKE V2 FEMININA PRETO/VERMELHO 4XL", "preco": "560,02", "precoBF": "392,01"}, {"codigo": "35545", "nome": "LUVA TEXX OLD SHOOT PRETO XL", "preco": "203,00", "precoBF": "142,10"}, {"codigo": "31335", "nome": "BOTA X11 RIDE PRETO 39", "preco": "672,24", "precoBF": "470,57"}, {"codigo": "39486", "nome": "JAQUETA X11 ONE 2 PRETO/CINZA/VERMELHO M", "preco": "604,99", "precoBF": "423,49"}, {"codigo": "31459", "nome": "LUVA X11 BLACKOUT PRETO GG", "preco": "101,91", "precoBF": "71,34"}, {"codigo": "43667", "nome": "CAPACETE KYT TT COURSE TATI MERCADO 61/62", "preco": "857,48", "precoBF": "600,24"}, {"codigo": "31581", "nome": "CAPACETE LS2 FF390 BREAKER SERGENT BRANCO/VERMELHO/LARANJA 60", "preco": "884,44", "precoBF": "619,11"}, {"codigo": "39514", "nome": "CAPACETE NORISK MOTION MONOCOLOR BRANCO 56", "preco": "749,89", "precoBF": "524,92"}, {"codigo": "36530", "nome": "CAPACETE X11 TRUST PRO TRANSIT AZUL/CINZA 56", "preco": "579,94", "precoBF": "405,96"}, {"codigo": "36531", "nome": "CAPACETE X11 TRUST PRO TRANSIT AZUL/CINZA 58", "preco": "579,94", "precoBF": "405,96"}, {"codigo": "39534", "nome": "JAQUETA GP TECH ESSENCE PRETO/VERMELHO 3G", "preco": "434,30", "precoBF": "347,44"}, {"codigo": "45780", "nome": "PROTETOR LATERAL MT V26", "preco": "63,80", "precoBF": "51,04"}, {"codigo": "18868", "nome": "CAPA TANQUE STRADA PRETO RAFANY/PRG", "preco": "24,64", "precoBF": "19,71"}, {"codigo": "31920", "nome": "LUVA PRG MASCULINA P", "preco": "48,05", "precoBF": "38,44"}, {"codigo": "35550", "nome": "LUVA TEXX LIBERTY PRETO L", "preco": "174,57", "precoBF": "139,66"}, {"codigo": "31448", "nome": "LUVA X11 BLACKOUT 1/2 DEDO FEMININA PRETO P", "preco": "91,71", "precoBF": "73,37"}, {"codigo": "43145", "nome": "JAQUETA NORISK NR-01 PRETO/BRANCO S", "preco": "599,89", "precoBF": "479,91"}, {"codigo": "43155", "nome": "JAQUETA NORISK NR-01 PRETO/VERMELHO L", "preco": "599,89", "precoBF": "479,91"}, {"codigo": "43154", "nome": "JAQUETA NORISK NR-01 PRETO/VERMELHO M", "preco": "599,89", "precoBF": "479,91"}, {"codigo": "45469", "nome": "JAQUETA NORISK NR-02 PRETO/AZUL/AMARELO L", "preco": "499,89", "precoBF": "399,91"}, {"codigo": "28874", "nome": "CAPA TANQUE FAN 160 15/16 PRETO RAFANY/PRG", "preco": "32,43", "precoBF": "25,94"}, {"codigo": "35474", "nome": "JAQUETA TEXX RONIN PRETO S", "preco": "451,07", "precoBF": "360,86"}, {"codigo": "46209", "nome": "JAQUETA X11 IRON 3 PRETO P", "preco": "908,05", "precoBF": "726,44"}, {"codigo": "45565", "nome": "JAQUETA X11 ONE 2 FEMININA PRETO/CINZA/VERMELHO P", "preco": "551,00", "precoBF": "440,80"}, {"codigo": "33879", "nome": "JAQUETA X11 URBAN PRO PRETO P", "preco": "655,46", "precoBF": "524,37"}, {"codigo": "46060", "nome": "CAPACETE LS2 FF358 RAMPAGE VERDE 60", "preco": "799,24", "precoBF": "639,39"}, {"codigo": "46380", "nome": "CAPACETE KYT TT COURSE RADIANCE 61/62", "preco": "870,00", "precoBF": "696,00"}, {"codigo": "39516", "nome": "CAPACETE NORISK MOTION MONOCOLOR BRANCO 60", "preco": "749,89", "precoBF": "599,91"}, {"codigo": "46350", "nome": "CAPACETE ASX DRAKEN STRIKER PRETO/AZUL/VERMELHO 63/64", "preco": "598,99", "precoBF": "479,19"}, {"codigo": "46555", "nome": "CAPACETE ASX DRAKEN THUNDER BRILHO PRATA/AZUL/VERMELHO 58", "preco": "578,84", "precoBF": "463,07"}, {"codigo": "46546", "nome": "CAPACETE ASX DRAKEN THUNDER FOSCO PRETO/VERDE/LARANJA 58", "preco": "578,84", "precoBF": "463,07"}, {"codigo": "45737", "nome": "CAPACETE AXXIS SEGMENT APOLO UDYR C7 AZUL 61/62", "preco": "533,60", "precoBF": "426,88"}, {"codigo": "45643", "nome": "CAPACETE KYT D-CITY LUCENT AZUL/LARANJA 56", "preco": "699,00", "precoBF": "559,20"}, {"codigo": "45752", "nome": "CAPACETE KYT NF-J DENNIS FOGGIA LEOPARD REPLICA 56", "preco": "899,00", "precoBF": "719,20"}, {"codigo": "45754", "nome": "CAPACETE KYT NF-J DENNIS FOGGIA LEOPARD REPLICA 60", "preco": "899,00", "precoBF": "719,20"}, {"codigo": "45684", "nome": "CAPACETE KYT NZ-RACE BASTIANINI REPLICA 60", "preco": "2.582,16", "precoBF": "2.065,73"}, {"codigo": "47607", "nome": "CAPACETE KYT NZ-RACE SAVADORI REPLICA 58", "preco": "2.582,16", "precoBF": "2.065,73"}, {"codigo": "45671", "nome": "CAPACETE KYT R2R LED PRETO FOSCO/VERMELHO 60", "preco": "1.298,99", "precoBF": "1.039,19"}, {"codigo": "45676", "nome": "CAPACETE KYT R2R MAX FERNANDEZ 22 REPLICA FOSCO 60", "preco": "1.398,99", "precoBF": "1.119,19"}, {"codigo": "45677", "nome": "CAPACETE KYT R2R MAX FERNANDEZ 22 REPLICA FOSCO 61/62", "preco": "1.397,80", "precoBF": "1.118,24"}, {"codigo": "46184", "nome": "CAPACETE KYT TT COURSE DALLA PORTA REPLICA 61/62", "preco": "857,48", "precoBF": "685,98"}, {"codigo": "45755", "nome": "CAPACETE KYT TT COURSE ELECTRON CINZA/VERMELHO 60", "preco": "810,84", "precoBF": "648,67"}, {"codigo": "45756", "nome": "CAPACETE KYT TT COURSE ELECTRON CINZA/VERMELHO 61/62", "preco": "810,84", "precoBF": "648,67"}, {"codigo": "44154", "nome": "CAPACETE KYT TT COURSE ELECTRON PRETO FOSCO/AMARELO 61/62", "preco": "810,84", "precoBF": "648,67"}, {"codigo": "45747", "nome": "CAPACETE KYT TT COURSE GEAR PRETO/AMARELO 60", "preco": "799,00", "precoBF": "639,20"}, {"codigo": "43674", "nome": "CAPACETE KYT TT COURSE JAUME MASIA LEOPARD REPLICA 61/62", "preco": "857,48", "precoBF": "685,98"}, {"codigo": "43661", "nome": "CAPACETE KYT TT COURSE JAUME MASIA REPLICA 19 FLUX 61/62", "preco": "857,48", "precoBF": "685,98"}, {"codigo": "44146", "nome": "CAPACETE KYT TT COURSE SUPER MARIO 61/62", "preco": "870,00", "precoBF": "696,00"}, {"codigo": "32433", "nome": "CAPACETE LS2 FF353 RAPID BRAVADO PRETO/AMARELO 54", "preco": "706,89", "precoBF": "565,51"}, {"codigo": "32626", "nome": "CAPACETE LS2 FF353 RAPID DEADBOLT PRETO FOSCO/AMARELO FLUOR 56", "preco": "706,89", "precoBF": "565,51"}, {"codigo": "36788", "nome": "CAPACETE LS2 FF353 RAPID FLAG PRETO 56", "preco": "699,90", "precoBF": "559,92"}, {"codigo": "39044", "nome": "CAPACETE LS2 FF353 RAPID STRATUS AZUL/VERMELHO/BRANCO 60", "preco": "699,90", "precoBF": "559,92"}, {"codigo": "47883", "nome": "CAPACETE LS2 FF353 RAPID TAGLINE PRETO FOSCO/PRATA 60", "preco": "706,44", "precoBF": "565,15"}, {"codigo": "32138", "nome": "CAPACETE LS2 FF353 RAPID THUNDER CINZA FOSCO/BRANCO/AMARELO 56", "preco": "706,89", "precoBF": "565,51"}, {"codigo": "47378", "nome": "CAPACETE LS2 FF358 MONOCOLOR AREIA FOSCO 56", "preco": "799,24", "precoBF": "639,39"}, {"codigo": "47380", "nome": "CAPACETE LS2 FF358 MONOCOLOR AREIA FOSCO 60", "preco": "799,24", "precoBF": "639,39"}, {"codigo": "45173", "nome": "CAPACETE LS2 FF358 MONOCOLOR ROSA 54", "preco": "799,24", "precoBF": "639,39"}, {"codigo": "45161", "nome": "CAPACETE LS2 FF358 MONOCOLOR ROSA 60", "preco": "799,24", "precoBF": "639,39"}, {"codigo": "45162", "nome": "CAPACETE LS2 FF358 MONOCOLOR ROSA 61/62", "preco": "799,24", "precoBF": "639,39"}, {"codigo": "47891", "nome": "CAPACETE LS2 FF358 S STRIKER AZUL/AMARELO 56 C/SPOILER", "preco": "799,24", "precoBF": "639,39"}, {"codigo": "43882", "nome": "CAPACETE LS2 FF397 VECTOR RIDER PRATA/AMARELO 58", "preco": "1.514,89", "precoBF": "1.211,91"}, {"codigo": "45506", "nome": "CAPACETE LS2 FF800 STORM POWER PRETO FOSCO/RAINBOW 60", "preco": "1.299,90", "precoBF": "1.039,92"}, {"codigo": "43835", "nome": "CAPACETE LS2 FF800 SLANT AZUL/VERMELHO 60", "preco": "1.312,90", "precoBF": "1.050,32"}, {"codigo": "48054", "nome": "CAPACETE LS2 FF800 STORM TRACKER PRETO/AMARELO 58", "preco": "1.334,00", "precoBF": "1.067,20"}, {"codigo": "45508", "nome": "CAPACETE LS2 FF808 STREAM II JUNGLE PRETO FOSCO/ROSA/AZUL 61/62", "preco": "999,90", "precoBF": "799,92"}, {"codigo": "45955", "nome": "CAPACETE LS2 FF808 STREAM II ROAD BRANCO/VERDE 61/62", "preco": "998,76", "precoBF": "799,01"}, {"codigo": "47293", "nome": "CAPACETE LS2 FF811 VECTOR II ABSOLUTE PRETO FOSCO/VERMELHO/AZUL 60", "preco": "2.030,00", "precoBF": "1.624,00"}, {"codigo": "47294", "nome": "CAPACETE LS2 FF811 VECTOR II ABSOLUTE PRETO FOSCO/VERMELHO/AZUL 61/62", "preco": "2.030,00", "precoBF": "1.624,00"}, {"codigo": "46395", "nome": "CAPACETE MT STINGER 2 GRAND PRIX FRANCE 60", "preco": "698,99", "precoBF": "559,19"}, {"codigo": "46405", "nome": "CAPACETE MT STINGER 2 GRAND PRIX HOLANDA 60", "preco": "698,99", "precoBF": "559,19"}, {"codigo": "46406", "nome": "CAPACETE MT STINGER 2 GRAND PRIX HOLANDA 61/62", "preco": "698,95", "precoBF": "559,16"}, {"codigo": "46387", "nome": "CAPACETE MT STINGER 2 GRAND PRIX ITALY 61/62", "preco": "698,99", "precoBF": "559,19"}, {"codigo": "46410", "nome": "CAPACETE MT STINGER 2 GRAND PRIX JAPAN 60", "preco": "698,99", "precoBF": "559,19"}, {"codigo": "46939", "nome": "CAPACETE MT TARGO S DIOGO MOREIRA C7 FOSCO 58", "preco": "899,89", "precoBF": "719,91"}, {"codigo": "46421", "nome": "CAPACETE MT THUNDER 4 ERGO AZUL 60", "preco": "1.349,98", "precoBF": "1.079,98"}, {"codigo": "46429", "nome": "CAPACETE MT THUNDER 4 LABYRINTH CINZA FOSCO 56", "preco": "1.349,98", "precoBF": "1.079,98"}, {"codigo": "46430", "nome": "CAPACETE MT THUNDER 4 LABYRINTH CINZA FOSCO 58", "preco": "1.349,98", "precoBF": "1.079,98"}, {"codigo": "46431", "nome": "CAPACETE MT THUNDER 4 LABYRINTH CINZA FOSCO 60", "preco": "1.349,98", "precoBF": "1.079,98"}, {"codigo": "38169", "nome": "CAPACETE NORISK FORCE BORN TO RIDE AZUL 58", "preco": "799,89", "precoBF": "639,91"}, {"codigo": "45117", "nome": "CAPACETE NORISK NEO VIZION FLOURESCENTE LARANJA/AZUL 56", "preco": "499,89", "precoBF": "399,91"}, {"codigo": "42563", "nome": "CAPACETE NORISK ORION R1 PRETO/VERMELHO/DOURADO 56", "preco": "504,89", "precoBF": "403,91"}, {"codigo": "45639", "nome": "CAPACETE NORISK RAZOR CIRCUS AZUL/AMARELO 56", "preco": "550,13", "precoBF": "440,10"}, {"codigo": "46185", "nome": "CAPACETE NORISK RAZOR SHARP PRETO 56", "preco": "550,13", "precoBF": "440,10"}, {"codigo": "46182", "nome": "CAPACETE NORISK RAZOR SHARP PRETO 58", "preco": "550,13", "precoBF": "440,10"}, {"codigo": "46186", "nome": "CAPACETE NORISK RAZOR SHARP PRETO 60", "preco": "550,13", "precoBF": "440,10"}, {"codigo": "46187", "nome": "CAPACETE NORISK RAZOR SHARP PRETO 61/62", "preco": "550,13", "precoBF": "440,10"}, {"codigo": "48116", "nome": "CAPACETE NORISK RAZOR TAZ PRETO 56", "preco": "736,60", "precoBF": "589,28"}, {"codigo": "48119", "nome": "CAPACETE NORISK RAZOR TAZ PRETO 61/62", "preco": "736,60", "precoBF": "589,28"}, {"codigo": "45447", "nome": "CAPACETE NORISK STRADA COMMANDO BRANCO/PRETO 56", "preco": "849,90", "precoBF": "679,92"}, {"codigo": "45459", "nome": "CAPACETE NORISK SUPRA LAP BRASIL 60", "preco": "549,90", "precoBF": "439,92"}, {"codigo": "43008", "nome": "CAPACETE RACE TECH SECTOR EXILIO PRETO/AZUL/VERMELHO 56", "preco": "448,92", "precoBF": "359,14"}, {"codigo": "46506", "nome": "CAPACETE RACE TECH SECTOR GRID ITALY 56", "preco": "448,92", "precoBF": "359,14"}, {"codigo": "46255", "nome": "CAPACETE SHARK SKWAL I3 BLANK PRETO FOSCO 60", "preco": "2.598,40", "precoBF": "2.078,72"}, {"codigo": "46259", "nome": "CAPACETE SHARK SKWAL I3 RHAD PRETO FOSCO/VERMELHO 60", "preco": "2.699,00", "precoBF": "2.159,20"}, {"codigo": "46260", "nome": "CAPACETE SHARK SKWAL I3 RHAD PRETO FOSCO/VERMELHO 61/62", "preco": "2.699,00", "precoBF": "2.159,20"}];
+
+function buscar() {
+    const cod = codigo.value.trim();
+    const res = document.getElementById("resultado");
+
+    if (!cod) { res.style.display = "none"; return; }
+
+    const item = DADOS.find(p => p.codigo === cod);
+
+    if (!item) {
+        res.style.display = "block";
+        res.innerHTML = "<h3 style='color:#ff6666'>❌ Produto não encontrado</h3>";
+        return;
+    }
+
+    res.style.display = "block";
+    res.innerHTML = `
+        <h3>${item.nome}</h3>
+        <p><b>Preço Normal:</b> R$ ${item.preco}</p>
+        <p class="preco-bf">🔥 Black Friday: R$ ${item.precoBF}</p>
+    `;
+
+    codigo.blur(); // fecha teclado
+}
+
+codigo.addEventListener("input", buscar);
+
+function limpar() {
+    codigo.value = "";
+    resultado.style.display = "none";
+    codigo.focus(); // reabre teclado
+}
+</script>
+
+</body>
+</html>
